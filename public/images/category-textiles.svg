@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="0" x2="940" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#183246"/>
+      <stop offset="1" stop-color="#547080"/>
+    </linearGradient>
+    <pattern id="weave" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M0 18h72M0 54h72M18 0v72M54 0v72" stroke="#DDBB82" stroke-opacity=".72" stroke-width="13"/>
+      <path d="M0 36h72M36 0v72" stroke="#B1CBD0" stroke-opacity=".76" stroke-width="13"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h960v720H0z"/>
+  <path d="M0 476c166-103 336-113 510-29 171 82 316 66 450-31v304H0V476Z" fill="#152C3E" fill-opacity=".7"/>
+  <rect x="178" y="146" width="606" height="420" rx="30" fill="url(#weave)" stroke="#E6D0A7" stroke-width="12"/>
+  <path d="M146 153c-47 18-68 56-63 113m731-113c48 18 69 56 64 113M146 560c-47-17-68-55-63-112m731 112c48-17 69-55 64-112" stroke="#E6D0A7" stroke-opacity=".66" stroke-width="12" stroke-linecap="round"/>
+  <path d="M230 603h500" stroke="#E7CFA5" stroke-opacity=".42" stroke-width="10" stroke-linecap="round"/>
+</svg>

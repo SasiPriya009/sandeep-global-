@@ -20,6 +20,25 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Trade catalog and RFQ data
+
+Apply `supabase/schema.sql` to the Supabase project to create the catalog,
+metrics, certification, and `rfq_leads` tables. The public landing page reads
+active categories and metrics from Supabase; KPI values remain blank until
+active metric records are configured. Certification badges render only when
+both `is_verified` and `is_active` are true.
+
+The public RFQ form posts to `/api/rfq-leads`, which writes with the server-only
+`SUPABASE_SECRET_KEY` (or legacy `SUPABASE_SERVICE_ROLE_KEY`). Keep this key
+out of client code. The existing full quote form continues to write to
+`quote_requests`.
+
+This repository does not include an admin UI. An existing authenticated admin
+portal connected to the same Supabase project can manage the new tables through
+RLS policies when the user's trusted `app_metadata.role` claim is `admin`.
+Public users can read active catalog data but cannot manage categories,
+metrics, certifications, or RFQ lead statuses.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

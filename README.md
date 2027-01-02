@@ -16,6 +16,15 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Hosting
+
+Deploy the `my-app` folder as a Next.js application. Use `npm run build` as the
+build command and let the hosting platform handle the generated `.next`
+directory; do not configure a static export directory. The app includes API
+route handlers, so it requires a Next.js-compatible runtime. The public website
+is served directly at `/`; the admin demo is available at `/admin`. No
+root-to-admin redirect or rewrite should be configured.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 ## Crisp support chat
@@ -75,11 +84,12 @@ or edge-level rate limiting and review the AfterShip account's usage limits
 before enabling the API key in production. Without the key, the form reports
 that live tracking is not configured rather than displaying sample statuses.
 
-This repository does not include an admin UI. An existing authenticated admin
-portal connected to the same Supabase project can manage the new tables through
-RLS policies when the user's trusted `app_metadata.role` claim is `admin`.
-Public users can read active catalog data but cannot manage categories,
-metrics, certifications, or RFQ lead statuses.
+The `/admin` route currently provides an in-memory demo dashboard. It does not
+authenticate users or persist changes to Supabase, and it is not a management
+UI for the new tables. Supabase RLS allows public users to read active catalog
+data but prevents them from managing categories, metrics, certifications, or
+RFQ lead statuses. Connect an authenticated admin before enabling writes to
+those tables.
 
 ## Learn More
 

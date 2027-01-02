@@ -1,5 +1,4 @@
 import type { ActivityItem, AdminUser, ApiClient, Order, Service } from "./types";
-import { getPreviewState } from "./previewState";
 
 const orders: Order[] = [
   { id: "ORD-1048", customer: "Avery Morgan", email: "avery@example.com", amount: 1240, status: "Paid", date: "Jan 02, 2027" },
@@ -31,52 +30,40 @@ let orderRows = [...orders];
 let serviceRows = [...services];
 let userRows = [...users];
 
-async function settle<T>(value: T): Promise<T> {
-  await new Promise((resolve) => setTimeout(resolve, 400));
-  const state = getPreviewState();
-  if (state === "loading") return await new Promise<T>(() => undefined);
-  if (state === "error") throw new Error("The service is temporarily unavailable.");
-  if (state === "empty" && Array.isArray(value)) return [] as T;
-  return value;
-}
-
 export const mockClient: ApiClient = {
-  async listOrders() { return settle(orderRows); },
+  async listOrders() { return orderRows; },
   async cancelOrder(id) {
-    await settle(undefined);
     orderRows = orderRows.map((order) => order.id === id ? { ...order, status: "Refunded" } : order);
     const found = orderRows.find((order) => order.id === id);
     if (!found) throw new Error("Order not found");
     return found;
   },
-  async listServices() { return settle(serviceRows); },
+  async listServices() { return serviceRows; },
   async createService(input) {
     const created: Service = { ...input, id: `SVC-${Date.now()}` };
     serviceRows = [created, ...serviceRows];
-    return settle(created);
+    return created;
   },
   async updateService(input) {
     serviceRows = serviceRows.map((service) => service.id === input.id ? input : service);
-    return settle(input);
+    return input;
   },
   async deleteService(id) {
-    await settle(undefined);
     serviceRows = serviceRows.filter((service) => service.id !== id);
   },
-  async listUsers() { return settle(userRows); },
+  async listUsers() { return userRows; },
   async createUser(input) {
     const created: AdminUser = { ...input, id: `USR-${Date.now()}`, avatar: `https://i.pravatar.cc/96?u=${encodeURIComponent(input.email)}`, joined: "Today" };
     userRows = [created, ...userRows];
-    return settle(created);
+    return created;
   },
   async updateUser(input) {
     userRows = userRows.map((user) => user.id === input.id ? input : user);
-    return settle(input);
+    return input;
   },
-  async listActivity() { return settle(activity); },
-  async getCurrentUser() { return settle(userRows[0]); },
+  async listActivity() { return activity; },
+  async getCurrentUser() { return userRows[0]; },
   async login(email, password) {
-    await settle(undefined);
     if (!email || !password) throw new Error("Email and password are required.");
     return userRows[0];
   },

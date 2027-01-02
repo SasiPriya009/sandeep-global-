@@ -1,4 +1,3 @@
-export type PreviewDataState = "data" | "loading" | "empty" | "error";
 export type OrderStatus = "Paid" | "Pending" | "Refunded";
 export type ServiceStatus = "Active" | "Paused";
 export type UserRole = "Admin" | "Manager" | "Support";

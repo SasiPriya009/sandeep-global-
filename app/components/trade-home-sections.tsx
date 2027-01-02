@@ -8,6 +8,7 @@ import {
   Route,
   Users,
 } from "lucide-react";
+import ImageWithFallback from "./image-with-fallback";
 import ProductCatalogueSection from "./product-catalogue-section";
 import TradeNetworkMap from "./trade-network-map";
 
@@ -23,6 +24,9 @@ const services = [
     description:
       "Source products to your specifications, order volumes, timelines, and destination requirements.",
     icon: PackageSearch,
+    image:
+      "https://i.ibb.co/GQqk1VDJ/Whats-App-Image-2027-01-02-at-3-40-48-PM.jpg",
+    imageAlt: "Cargo port at dusk with container ships and an airplane",
   },
   {
     title: "Supplier Development",
@@ -131,11 +135,23 @@ export default function TradeHomeSections() {
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {services.map(({ title, description, icon: Icon }) => (
+            {services.map(({ title, description, icon: Icon, image, imageAlt }) => (
               <article
                 key={title}
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
               >
+                {image && (
+                  <div className="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-2xl bg-slate-200">
+                    <div className="relative aspect-[16/9]">
+                      <ImageWithFallback
+                        src={image}
+                        fallbackSrc="/images/sourcing.jpg"
+                        alt={imageAlt ?? ""}
+                        sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      />
+                    </div>
+                  </div>
+                )}
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#245B9E]/10 text-[#245B9E]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>

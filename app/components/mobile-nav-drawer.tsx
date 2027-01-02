@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 const subscribeToPortalRoot = () => () => {};
@@ -115,7 +116,7 @@ export default function MobileNavDrawer({
               type="button"
               tabIndex={-1}
               aria-hidden="true"
-              className="absolute inset-0 bg-slate-950/70"
+              className="absolute inset-0 bg-[#102641]/75"
               onClick={() => {
                 restoreFocusOnClose.current = true;
                 setIsOpen(false);
@@ -126,7 +127,7 @@ export default function MobileNavDrawer({
               role="dialog"
               aria-modal="true"
               aria-label="Mobile navigation"
-              className="absolute inset-y-0 right-0 z-10 w-[min(85vw,22rem)] overflow-y-auto border-l border-white/10 bg-slate-950 px-6 pb-8 pt-5 text-white shadow-2xl"
+              className="absolute inset-y-0 right-0 z-10 w-[min(85vw,22rem)] overflow-y-auto border-l border-white/10 bg-[#102641] px-6 pb-8 pt-5 text-white shadow-2xl"
             >
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold tracking-wide text-amber-200">
@@ -147,7 +148,7 @@ export default function MobileNavDrawer({
               </div>
               <nav aria-label="Mobile navigation" className="mt-8 grid gap-2">
                 {links.map((link) => (
-                  <a
+                  <Link
                     key={link.href}
                     href={link.href}
                     className="rounded-lg px-3 py-3 text-base font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white"
@@ -157,20 +158,20 @@ export default function MobileNavDrawer({
                     }}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
               </nav>
               {primaryLink && (
-                <a
+                <Link
                   href={primaryLink.href}
-                  className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-amber-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
+                  className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-[#245B9E] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1E4D84]"
                   onClick={() => {
                     restoreFocusOnClose.current = false;
                     setIsOpen(false);
                   }}
                 >
                   {primaryLink.label}
-                </a>
+                </Link>
               )}
             </aside>
           </div>,

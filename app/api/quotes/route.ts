@@ -14,6 +14,7 @@ const incoterms = new Set([
   "CFR",
   "CIF",
 ]);
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function getTrimmedString(value: unknown, maxLength: number): string | null {
   if (typeof value !== "string") {
@@ -69,7 +70,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !incoterms.has(selectedIncoterm)) {
+  if (!emailPattern.test(email) || !incoterms.has(selectedIncoterm)) {
     return NextResponse.json(
       { error: "Enter a valid email address and select a valid Incoterm." },
       { status: 400 },
@@ -79,10 +80,71 @@ export async function POST(request: Request) {
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseSecretKey =
     process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !supabaseSecretKey) {
+  const resendApiKey = process.env.RESEND_API_KEY;
+  const notificationTo = process.env.TRADE_INQUIRY_TO_EMAIL?.trim();
+  const notificationFrom = process.env.TRADE_INQUIRY_FROM_EMAIL?.trim();
+
+  if (
+    !supabaseUrl ||
+    !supabaseSecretKey ||
+    !resendApiKey ||
+    !notificationTo ||
+    !notificationFrom ||
+    !emailPattern.test(notificationTo) ||
+    !emailPattern.test(notificationFrom)
+  ) {
     return NextResponse.json(
-      { error: "Quote submissions are not configured yet. Please try again later." },
+      {
+        error:
+          "Trade inquiries are not configured yet. Please try again later.",
+      },
       { status: 503 },
+    );
+  }
+
+  let notificationResponse: Response;
+  try {
+    notificationResponse = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendApiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: notificationFrom,
+        to: [notificationTo],
+        reply_to: email,
+        subject: `New trade inquiry from ${contactName}`,
+        text: [
+          "A new trade inquiry was submitted on the Sandeep Global website.",
+          "",
+          `Contact name: ${contactName}`,
+          `Email: ${email}`,
+          `Company: ${companyName}`,
+          `Product / HS code: ${productOrHsCode}`,
+          `Origin port: ${originPort}`,
+          `Destination port: ${destinationPort}`,
+          `Incoterms: ${selectedIncoterm}`,
+          `Target volume: ${targetVolume}`,
+        ].join("\n"),
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch (error) {
+    console.error("Could not reach the email notification service.", error);
+    return NextResponse.json(
+      { error: "Unable to send your inquiry right now. Please try again." },
+      { status: 502 },
+    );
+  }
+
+  if (!notificationResponse.ok) {
+    console.error("Resend rejected a trade inquiry notification.", {
+      status: notificationResponse.status,
+    });
+    return NextResponse.json(
+      { error: "Unable to send your inquiry right now. Please try again." },
+      { status: 502 },
     );
   }
 
@@ -108,13 +170,16 @@ export async function POST(request: Request) {
     if (error) {
       console.error("Supabase quote insert failed.", { code: error.code });
       return NextResponse.json(
-        { error: "Unable to submit your quote request right now." },
+        {
+          error:
+            "Your inquiry was emailed to our team, but could not be saved to our records. Please contact us if you do not hear back.",
+        },
         { status: 502 },
       );
     }
 
     return NextResponse.json(
-      { message: "Your quote request has been submitted." },
+      { message: "Your trade inquiry has been sent to our team." },
       { status: 201 },
     );
   } catch (error) {

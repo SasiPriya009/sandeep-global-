@@ -1,281 +1,275 @@
-import { FileCheck, Globe, Ship } from "lucide-react";
-import ImageWithFallback from "./image-with-fallback";
+import {
+  BadgeCheck,
+  FileCheck,
+  Globe,
+  Handshake,
+  MessageCircle,
+  PackageSearch,
+  Route,
+  Users,
+} from "lucide-react";
+import ProductCatalogueSection from "./product-catalogue-section";
 import TradeNetworkMap from "./trade-network-map";
-import { getLandingContent } from "../lib/landing-content";
 
-const metricDefinitions = [
+const services = [
   {
-    key: "sourcing_nations",
-    label: "Sourcing nations",
-    fallbackValue: "50+",
-  },
-  {
-    key: "verified_suppliers",
-    label: "Verified suppliers",
-    fallbackValue: "1,000+",
-  },
-  {
-    key: "tonnage_shipped",
-    label: "Volume shipped",
-    fallbackValue: "500k+",
-  },
-  {
-    key: "on_time_delivery",
-    label: "On-time deliveries",
-    fallbackValue: "99.4%",
-  },
-];
-
-const capabilities = [
-  {
-    id: "global-sourcing",
-    title: "Global Strategic Sourcing",
-    description: "Find suppliers and match products to your market.",
-    icon: Globe,
-    image: "/images/sourcing.jpg",
-    imageAlt: "Supplier sourcing and product coordination",
-  },
-  {
-    id: "maritime-freight",
-    title: "End-to-End Maritime & Air Freight",
-    description: "Plan routes and coordinate cargo by sea and air.",
-    icon: Ship,
-    image: "/images/logistics.jpg",
-    imageAlt: "Cargo aircraft and sea containers freight hub",
-  },
-  {
-    id: "trade-compliance",
-    title: "Customs & Trade Compliance",
+    title: "Global Trading",
     description:
-      "Manage product codes, export documents, and destination rules.",
-    icon: FileCheck,
-    image: "/images/qa.jpg",
-    imageAlt: "Quality inspection and trade compliance documentation",
+      "Connect import and export opportunities with coordinated sourcing, trade terms, and shipment planning.",
+    icon: Globe,
+  },
+  {
+    title: "Global Procurements",
+    description:
+      "Source products to your specifications, order volumes, timelines, and destination requirements.",
+    icon: PackageSearch,
+  },
+  {
+    title: "Supplier Development",
+    description:
+      "Build supplier readiness through clear product specifications, communication, and performance expectations.",
+    icon: Users,
+  },
+  {
+    title: "Business Consultancy",
+    description:
+      "Make informed decisions on market entry, procurement strategy, trade terms, and cross-border coordination.",
+    icon: MessageCircle,
   },
 ];
 
-const categoryFallbackImages: Record<string, string> = {
-  "agricultural-bulk-commodities": "/images/category-agriculture.svg",
-  "industrial-materials-metals": "/images/category-industrial.svg",
-  "chemicals-polymers": "/images/category-chemicals.svg",
-  "textiles-apparel": "/images/category-textiles.svg",
-  "engineering-machinery-parts": "/images/category-engineering.svg",
-  "renewable-energy-electricals": "/images/category-renewables.svg",
-};
+const commitments = [
+  {
+    title: "Clear communication",
+    description:
+      "Keep responsibilities, milestones, and decisions clear throughout each engagement.",
+    icon: MessageCircle,
+  },
+  {
+    title: "Responsible sourcing",
+    description:
+      "Align supplier discussions with documented product, quality, and market requirements.",
+    icon: BadgeCheck,
+  },
+  {
+    title: "Product and market fit",
+    description:
+      "Understand specifications and destination needs before moving into procurement.",
+    icon: PackageSearch,
+  },
+  {
+    title: "Compliance awareness",
+    description:
+      "Bring classification and documentation requirements into the plan early for appropriate review.",
+    icon: FileCheck,
+  },
+  {
+    title: "Coordinated execution",
+    description:
+      "Connect supplier, freight, and documentation handoffs with a practical shipment plan.",
+    icon: Route,
+  },
+  {
+    title: "Long-term relationships",
+    description:
+      "Build collaboration around transparency, shared expectations, and continuous improvement.",
+    icon: Handshake,
+  },
+];
 
-const categoryImageSources: Record<string, string> = {
-  "agricultural-bulk-commodities":
-    "https://i.ibb.co/k2QKSdp0/rs-riduan-dcn4xq-KLQTI-unsplash.jpg",
-  "industrial-materials-metals":
-    "https://i.ibb.co/6cW05wbs/gardenmaintenance7-aluminum-2065901-1920.jpg",
-  "chemicals-polymers":
-    "https://i.ibb.co/5XF54cTp/pexels-ron-lach-10187634.jpg",
-  "textiles-apparel":
-    "https://i.ibb.co/Z1grk79G/equalstock-dh1-EDCi-Q6lg-unsplash.jpg",
-  "engineering-machinery-parts":
-    "https://i.ibb.co/qLKvPPcM/homa-appliances-p-WUy-HVJg-Lhg-unsplash.jpg",
-  "renewable-energy-electricals":
-    "https://i.ibb.co/bSw3Rbw/zbynek-burival-V4-ZYJZJ3-W4-M-unsplash.jpg",
-};
+const processSteps = [
+  {
+    title: "Understand",
+    description:
+      "Clarify the business goal, product, destination, timing, and constraints.",
+  },
+  {
+    title: "Identify",
+    description:
+      "Map suitable suppliers, sourcing paths, and market opportunities.",
+  },
+  {
+    title: "Evaluate",
+    description:
+      "Review specifications, commercial terms, documentation, and route needs.",
+  },
+  {
+    title: "Execute",
+    description:
+      "Coordinate procurement, shipment preparation, and the agreed handoffs.",
+  },
+  {
+    title: "Build Relationships",
+    description:
+      "Capture learning and keep improving the partnership for future trade.",
+  },
+];
 
-const categoryImageAlt: Record<string, string> = {
-  "agricultural-bulk-commodities": "Farmers cultivating rice in a field",
-  "industrial-materials-metals": "Coiled metal stock stored in a warehouse",
-  "chemicals-polymers": "Laboratory glassware with chemical solutions",
-  "textiles-apparel": "Workers operating sewing machines in a textile factory",
-  "engineering-machinery-parts": "Automated industrial production machinery",
-  "renewable-energy-electricals": "Rows of solar panels in a field",
-};
-
-export default async function TradeHomeSections() {
-  const content = await getLandingContent();
-  const categories =
-    content.categories.length > 0 ? content.categories : [];
-  const metricsByKey = new Map(
-    content.metrics.map(({ metric_key, label, value }) => [
-      metric_key,
-      { label, value },
-    ]),
-  );
-
+export default function TradeHomeSections() {
   return (
     <>
       <section
-        aria-label="Trade performance metrics"
-        className="bg-slate-950 text-white"
+        id="services"
+        aria-labelledby="services-title"
+        className="scroll-mt-24 bg-[#F5F7FA] px-6 py-16 sm:py-20"
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-7 sm:grid-cols-4 sm:gap-4 sm:py-8">
-          {metricDefinitions.map(({ key, label, fallbackValue }) => {
-            const metric = metricsByKey.get(key);
-            return (
-              <div key={key} className="border-l border-amber-400/50 pl-4">
-                <p className="text-2xl font-medium tracking-tight text-amber-300 sm:text-3xl">
-                  {metric?.value ?? fallbackValue}
-                </p>
-                <p className="mt-1 text-xs font-medium uppercase tracking-[0.12em] text-slate-300 sm:text-sm">
-                  {metric?.label ?? label}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section
-        id="about-us"
-        aria-labelledby="capabilities-title"
-        className="mx-auto max-w-7xl px-6 pt-16 pb-8 sm:pt-20 sm:pb-10"
-      >
-        <div id="services" className="mb-9 max-w-2xl">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-700">
-            Global trade capabilities
-          </p>
-          <h2
-            id="capabilities-title"
-            className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"
-          >
-            One partner across the supply chain.
-          </h2>
-        </div>
-        <div className="grid gap-3 md:grid-cols-3 md:gap-5">
-          {capabilities.map(
-            ({ id, title, description, icon: Icon, image, imageAlt }) => (
-              <article
-                key={id}
-                id={id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
-              >
-                {image && imageAlt && (
-                  <div className="relative mb-5 aspect-[16/9] overflow-hidden rounded-xl bg-slate-100">
-                    <ImageWithFallback
-                      src={image}
-                      fallbackSrc="/images/logistics.jpg"
-                      alt={imageAlt}
-                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    />
-                  </div>
-                )}
-                <span className="flex h-11 w-11 items-center justify-center text-slate-700">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-lg font-bold text-slate-900">{title}</h3>
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
-                  {description}
-                </p>
-              </article>
-            ),
-          )}
-        </div>
-      </section>
-
-      <section
-        id="categories"
-        aria-labelledby="categories-title"
-        className="bg-slate-50"
-      >
-        <div className="mx-auto max-w-7xl px-6 pt-8 pb-16 sm:pt-10 sm:pb-20">
-          <div className="mb-9 max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-700">
-              Product catalogue
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#245B9E]">
+              About Sandeep Global
             </p>
             <h2
-              id="categories-title"
-              className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"
+              id="services-title"
+              className="mt-3 text-3xl font-semibold tracking-tight text-[#102641] sm:text-4xl"
             >
-              Our Global Export &amp; Sourcing Categories
+              Bringing trade, procurement, and expertise together.
             </h2>
-            <p className="mt-4 leading-relaxed text-slate-600">
-              Explore broad product groups. Confirm classification and minimum
-              order details for the exact product on your RFQ.
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
+              We help businesses approach cross-border trade with practical
+              coordination, considered sourcing, and clear communication.
             </p>
           </div>
 
-          {categories.length > 0 ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {categories.map((category) => {
-                const fallbackSrc =
-                  categoryFallbackImages[category.slug] ??
-                  "/images/category-industrial.svg";
-                const imageSrc =
-                  categoryImageSources[category.slug] ??
-                  category.hero_image_url ??
-                  fallbackSrc;
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {services.map(({ title, description, icon: Icon }) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#245B9E]/10 text-[#245B9E]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-lg font-semibold text-[#102641]">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-                return (
-                  <article
-                    key={category.slug}
-                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-                  >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-slate-200">
-                      <ImageWithFallback
-                        key={`${category.slug}-${imageSrc}`}
-                        src={imageSrc}
-                        fallbackSrc={fallbackSrc}
-                        alt={
-                          categoryImageAlt[category.slug] ??
-                          `${category.name} export and sourcing`
-                        }
-                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      />
-                    </div>
-                    <div className="p-5">
-                      <h3 className="text-lg font-bold text-slate-900">
-                        {category.name}
-                      </h3>
-                      <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-                        <div>
-                          <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                            HS reference
-                          </dt>
-                          <dd className="mt-1 font-medium text-slate-800">
-                            {category.hs_code_range ?? "Confirm by product"}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                            MOQ
-                          </dt>
-                          <dd className="mt-1 font-medium text-slate-800">
-                            {category.default_moq ?? "Confirm on RFQ"}
-                          </dd>
-                        </div>
-                      </dl>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          ) : (
-            <p className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
-              No active catalog categories are currently published.
+      <section
+        id="why-choose-us"
+        aria-labelledby="why-choose-us-title"
+        className="scroll-mt-24 bg-white px-6 py-16 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#245B9E]">
+              Why choose us
             </p>
-          )}
+            <h2
+              id="why-choose-us-title"
+              className="mt-3 text-3xl font-semibold tracking-tight text-[#102641] sm:text-4xl"
+            >
+              Six commitments behind every partnership.
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {commitments.map(({ title, description, icon: Icon }, index) => (
+              <article
+                key={title}
+                className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F5F7FA] text-[#245B9E]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold tracking-[0.12em] text-[#B08D49]">
+                    COMMITMENT 0{index + 1}
+                  </p>
+                  <h3 className="mt-1 text-base font-semibold text-[#102641]">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       <section
         id="footprint"
         aria-labelledby="footprint-title"
-        className="bg-slate-950 text-white"
+        className="scroll-mt-24 bg-[#102641] px-6 py-16 text-white sm:py-20"
       >
-        <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
-          <div className="mb-9 max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
-              Global trade footprint
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-12">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#D6B56D]">
+              Global Network
             </p>
             <h2
               id="footprint-title"
-              className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+              className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
             >
-              Global Trade Footprint &amp; Shipping Corridors
+              Markets connected through coordinated trade.
             </h2>
+            <p className="mt-4 leading-relaxed text-slate-200">
+              Explore our target markets and select a marker to focus the map.
+              These markers indicate markets of interest, not office locations.
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {["India", "China", "USA", "Europe"].map((market) => (
+                <li
+                  key={market}
+                  className="rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-sm text-white"
+                >
+                  {market}
+                </li>
+              ))}
+            </ul>
           </div>
-
           <TradeNetworkMap />
         </div>
       </section>
 
+      <ProductCatalogueSection variant="industries" />
+
+      <section
+        id="how-we-work"
+        aria-labelledby="how-we-work-title"
+        className="scroll-mt-24 bg-[#F5F7FA] px-6 py-16 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#245B9E]">
+              How We Work
+            </p>
+            <h2
+              id="how-we-work-title"
+              className="mt-3 text-3xl font-semibold tracking-tight text-[#102641] sm:text-4xl"
+            >
+              A clear path from idea to execution.
+            </h2>
+          </div>
+
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {processSteps.map((step, index) => (
+              <li
+                key={step.title}
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+              >
+                <span className="text-sm font-semibold tracking-[0.14em] text-[#B08D49]">
+                  STEP 0{index + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold text-[#102641]">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
     </>
   );
 }
-

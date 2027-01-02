@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 type SubmissionStatus = "idle" | "submitting" | "success" | "error";
 
 const inputClassName =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20";
+  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#245B9E] focus:ring-2 focus:ring-[#245B9E]/20";
 const labelClassName = "mb-1.5 block text-sm font-medium text-slate-700";
 
 const incoterms = [
@@ -173,11 +173,11 @@ export default function QuoteForm() {
       </div>
       <div className="sm:col-span-2">
         <button
-          className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-wait disabled:bg-blue-400"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#245B9E] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1E4D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#245B9E] disabled:cursor-wait disabled:bg-slate-400"
           type="submit"
           disabled={status === "submitting"}
         >
-          {status === "submitting" ? "Submitting..." : "Submit Quote Request"}
+          {status === "submitting" ? "Submitting..." : "Submit Trade Inquiry"}
         </button>
       </div>
       {feedback && (
